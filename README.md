@@ -2,7 +2,7 @@
 
 > A playful NeoBrutalist take on the classic 2048 sliding tile puzzle — built with pure HTML, CSS & JavaScript. No libraries, no frameworks, just vibes.
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Play%20Now-FF6B6B?style=for-the-badge)](https://instai4.github.io/PORT-FOLIO/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Play%20Now-FF6B6B?style=for-the-badge)](https://instai4.github.io/2048/)
 [![Built by](https://img.shields.io/badge/Built%20by-Anurag%20Rajput-4D96FF?style=for-the-badge)](https://instai4.github.io/PORT-FOLIO/)
 [![HTML](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
 [![CSS](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
