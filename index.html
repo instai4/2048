@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2048.exe | by Anurag Rajput</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Blobs -->
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+
+  <!-- Nav -->
+  <nav>
+    <a class="nav-brand" href="#">
+      <div class="nav-logo-mark">🎮</div>
+      <span class="nav-brand-txt">2048<em>.exe</em></span>
+    </a>
+    <div class="nav-r">
+      <label class="theme-toggle" title="Toggle theme">
+        <input type="checkbox" id="theme-chk">
+        <div class="toggle-track"></div>
+        <div class="toggle-icons">
+          <span class="sun">☀️</span>
+          <span class="moon">🌙</span>
+        </div>
+      </label>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ENTRY SCREEN -->
+  <div id="entry-screen">
+    <div class="entry-eyebrow">
+      <span class="eyebrow-tag">🎲 Number Fusion Game</span>
+    </div>
+
+    <div class="entry-title-wrap">
+      <div class="entry-big-num">
+        <span class="n2">2</span><span class="n0">0</span><span class="n4">4</span><span class="n8">8</span>
+        <span class="entry-exe">.exe — slide &amp; merge!</span>
+      </div>
+    </div>
+
+    <div class="entry-divider"></div>
+
+    <div class="how-grid">
+      <div class="how-cell">
+        <div class="how-icon">⬆️⬇️⬅️➡️</div>
+        <span class="how-label">Controls</span>
+        <span class="how-desc">Arrow keys or swipe</span>
+      </div>
+      <div class="how-cell">
+        <div class="how-icon">🎯</div>
+        <span class="how-label">Goal</span>
+        <span class="how-desc">Reach the 2048 tile!</span>
+      </div>
+      <div class="how-cell">
+        <div class="how-icon">✨</div>
+        <span class="how-label">Merge</span>
+        <span class="how-desc">Same numbers combine</span>
+      </div>
+    </div>
+
+    <button class="entry-btn" id="entry-btn">
+      <i class="ri-gamepad-line"></i> Let's Play!
+    </button>
+
+    <p class="entry-sub">
+      Built by <a href="https://instai4.github.io/PORT-FOLIO/" target="_blank">ANURAG RAJPUT</a>
+      &nbsp;·&nbsp; Data Science Student @ DBUU
+    </p>
+  </div>
+
+  <!-- PAGE WRAP -->
+  <div class="page-wrap">
+    <div class="game-wrap">
+
+      <!-- Topbar -->
+      <div class="topbar">
+        <div class="topbar-dots">
+          <div class="tb-dot r"></div>
+          <div class="tb-dot y"></div>
+          <div class="tb-dot g"></div>
+        </div>
+        <span class="topbar-title">2048.exe</span>
+        <span class="topbar-badge">v2.0 // ANURAG.exe</span>
+      </div>
+
+      <!-- Main card -->
+      <div class="container">
+
+        <!-- Score row -->
+        <div class="score-row">
+          <div class="game-title">
+            <span class="t2">2</span><span class="t0">0</span><span class="t4">4</span><span class="t8">8</span>
+          </div>
+          <div class="score-boxes">
+            <div class="score-box">
+              <div class="score-box-label">Score</div>
+              <div class="score-box-val" id="score-val">0</div>
+            </div>
+            <div class="score-box">
+              <div class="score-box-label">Best</div>
+              <div class="score-box-val" id="best-val">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls-row">
+          <button class="ctrl-btn new-game" onclick="newGame()">
+            <i class="ri-refresh-line"></i> New Game
+          </button>
+          <button class="ctrl-btn" id="undo-btn" onclick="undoMove()">
+            <i class="ri-arrow-go-back-line"></i> Undo
+          </button>
+        </div>
+
+        <!-- Grid -->
+        <div class="grid-wrap" id="grid-wrap">
+          <div class="grid" id="bg-grid"></div>
+          <div class="tiles-layer" id="tiles-layer"></div>
+
+          <!-- Win overlay -->
+          <div class="overlay" id="win-overlay">
+            <div class="overlay-emoji">🎉</div>
+            <div class="overlay-title win">You Won!</div>
+            <p class="overlay-sub">You reached 2048!<br>Keep going for a higher score.</p>
+            <button class="overlay-btn" onclick="newGame()"><i class="ri-refresh-line"></i> New Game</button>
+            <button class="overlay-keep" onclick="keepPlaying()">Keep Playing →</button>
+          </div>
+
+          <!-- Lose overlay -->
+          <div class="overlay" id="lose-overlay">
+            <div class="overlay-emoji">😵</div>
+            <div class="overlay-title lose">Game Over!</div>
+            <p class="overlay-sub" id="lose-sub">No moves left!<br>Score: 0</p>
+            <button class="overlay-btn" onclick="newGame()"><i class="ri-refresh-line"></i> Try Again</button>
+          </div>
+        </div>
+
+        <!-- Status bar -->
+        <div class="status-bar">
+          <span>Moves: <b id="moves-val">0</b></span>
+          <span>Tiles: <b id="tiles-val">2</b></span>
+          <span>Best tile: <b id="best-tile-val">2</b></span>
+        </div>
+
+        <!-- Keys hint -->
+        <div class="keys-hint">
+          <span class="key-chip">↑ ↓ ← →</span>
+          <span class="key-sep">or</span>
+          <span class="key-chip">W A S D</span>
+          <span class="key-sep">or</span>
+          <span class="key-chip">Swipe</span>
+        </div>
+
+      </div><!-- /container -->
+
+      <!-- Footer attached to card -->
+      <div class="footer-bar">
+        <span class="footer-credit">
+          Built by <a href="https://instai4.github.io/PORT-FOLIO/" target="_blank">ANURAG RAJPUT</a>
+          &nbsp;· Data Science Student @ DBUU
+        </span>
+        <div class="footer-links">
+          <a href="https://github.com/instai4" target="_blank" title="GitHub"><i class="ri-github-fill"></i></a>
+          <a href="https://www.linkedin.com/in/anurag-singh-43230a380/" target="_blank" title="LinkedIn"><i class="ri-linkedin-fill"></i></a>
+          <a href="https://instai4.github.io/PORT-FOLIO/" target="_blank" title="Portfolio"><i class="ri-global-line"></i></a>
+        </div>
+      </div>
+
+    </div><!-- /game-wrap -->
+  </div><!-- /page-wrap -->
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <span id="toast-msg">Saved!</span>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
